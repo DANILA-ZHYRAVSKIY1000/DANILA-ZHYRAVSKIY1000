@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Портфолио — каркас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* 1. ЦВЕТА — меняй здесь, они подхватятся везде */
+:root {
+  --bg: #fffaea; --text: #3a3426; --muted: #6b6455;
+  --red: #ff4d57; --blue: #6b9bff; --yellow: #ffc93c; --pink: #ff8fbf; --green: #62dd8b; --violet: #b48cff;   /* палитра: 6 цветов */
+    --strip: #444;
+  --accent: var(--red); --kicker: var(--yellow); --hi: var(--text);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #1f1b12; --text: #f4ecd6; --muted: #b9b09a; --accent: var(--red); --kicker: var(--yellow); --hi: #fff; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --bg: #1f1b12; --text: #f4ecd6; --muted: #b9b09a; --accent: var(--red); --kicker: var(--yellow); --hi: #fff; }
+
+*, *::before, *::after { box-sizing: inherit; }
+
+/* Плавная прокрутка к якорям: эти две строки и делают «перелёт» к разделу */
+html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font-family: Montserrat, system-ui, sans-serif; line-height: 1.6; }
+
+/* 2. ШРИФТ ЗАГОЛОВКОВ — временный. Свой подключается через @font-face */
+h1, h2, .display, .to-top, .marquee span {
+  font-family: "Rubik Mono One", "Arial Black", Impact, sans-serif; font-weight: 400; }
+h2 { font-size: clamp(1.4rem, 5vw, 2.4rem); line-height: 1.1; margin: 0 0 24px; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* 3. ПЕРВЫЙ ЭКРАН */
+.hero { min-height: 70vh; display: grid; place-content: center; text-align: center; padding: 60px 20px; }
+.hero h1 { font-size: clamp(2.2rem, 10vw, 6rem); line-height: 1; margin: 0; }
+.hero h1 span:nth-child(6n+1) { color: var(--red); }
+.hero h1 span:nth-child(6n+2) { color: var(--blue); }
+.hero h1 span:nth-child(6n+3) { color: var(--yellow); }
+.hero h1 span:nth-child(6n+4) { color: var(--pink); }
+.hero h1 span:nth-child(6n+5) { color: var(--green); }
+.hero h1 span:nth-child(6n) { color: var(--violet); }
+.hero p { margin: 4px 0 0; color: var(--hi); font-weight: 600; font-size: 1.2rem; }
+
+/* 4. БЕГУЩАЯ СТРОКА: две одинаковые группы, сдвиг на -50% и по кругу */
+.marquee { background: var(--strip); overflow: hidden; padding: 14px 0; }
+.marquee__track { display: flex; width: max-content; animation: run 15s linear infinite; }
+.marquee__group { display: flex; flex-shrink: 0; }
+.marquee span { font-size: 1.1rem; white-space: nowrap; padding-right: 2.5rem; }
+.marquee span::after { content: "•"; margin-left: 2.5rem; font-size: .8em; }
+.marquee span:nth-child(6n+1) { color: var(--red); }
+.marquee span:nth-child(6n+2) { color: var(--blue); }
+.marquee span:nth-child(6n+3) { color: var(--yellow); }
+.marquee span:nth-child(6n+4) { color: var(--pink); }
+.marquee span:nth-child(6n+5) { color: var(--green); }
+.marquee span:nth-child(6n) { color: var(--violet); }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* 5. ОБО МНЕ И ОГЛАВЛЕНИЕ */
+.about, .contents { padding-top: 64px; padding-bottom: 64px; }
+.about p { max-width: 62ch; }
+.contents h2 { color: var(--red); }
+.tiles { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+.tile { background: var(--c); color: var(--on, #1f1b12); text-decoration: none; border-radius: 12px;
+  padding: 18px; min-height: 120px; display: flex; flex-direction: column; justify-content: space-between;
+  font-family: "Rubik Mono One", "Arial Black", sans-serif; transition: transform .15s; }
+.tile:hover { transform: translateY(-4px); }
+.tile small { font-size: .8rem; opacity: .85; }
+
+/* 6. КЕЙСЫ: цветная полоса + кремовое тело со скруглением */
+.case { background: var(--c); color: var(--on, #1f1b12); }
+.case__title { padding-top: 36px; padding-bottom: 20px; margin: 0 auto; max-width: 1000px; }
+.case__body { background: var(--bg); color: var(--text); border-top-left-radius: 48px; padding: 36px 0 48px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+.chips li { border: 1.5px solid var(--c); color: var(--c); border-radius: 99px; padding: 2px 12px; font-size: .8rem; }
+.case p { max-width: 62ch; }
+.ph { aspect-ratio: 16 / 9; border: 2px dashed var(--c); border-radius: 16px; display: grid;
+  place-items: center; color: var(--muted); margin-top: 24px; text-align: center; padding: 16px; }
+
+/* 7. КНОПКА «ВВЕРХ» — лежит в конце каждого кейса и ведёт к #contents */
+.to-top { display: inline-block; margin-top: 28px; padding: 12px 22px; background: #fffaea;
+  color: var(--red); text-decoration: none; text-transform: uppercase; font-size: 1.1rem;
+  border-radius: 6px 6px 6px 22px; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); }
+
+/* КЕЙС «БОТАНИЧЕСКИЙ САД»: логотип рядом с текстом */
+.logo-card { background: #fffaea; border-radius: 16px; padding: 24px; display: grid; place-items: center; }
+.logo-card img { display: block; width: 100%; max-width: 300px; height: auto; }
+.case p.wide { max-width: none; }
+/* логотип слева во всю высоту, мокапы справа: размер картинок как в других кейсах */
+.mock { display: grid; grid-template-columns: calc((100% - 32px) / 3) 1fr; gap: 16px; margin-top: 32px; }
+.mock .gallery { margin-top: 0; justify-content: flex-start; align-content: flex-start; }
+.mock .gallery figure { flex-basis: calc((100% - 16px) / 2); }
+@media (max-width: 800px) { .mock { grid-template-columns: 1fr; } .logo-card { max-width: 360px; justify-self: center; width: 100%; } }
+@media (max-width: 480px) { .mock .gallery figure { flex-basis: 100%; } }
+.gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 32px; }
+.gallery figure { position: relative; margin: 0; flex: 0 0 calc((100% - 32px) / 3); }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: var(--fitbg, transparent); }
+.gallery img.fit { object-fit: contain; }
+@media (max-width: 800px) { .gallery figure { flex-basis: calc((100% - 16px) / 2); } }
+@media (max-width: 480px) { .gallery figure { flex-basis: 100%; } }
+.gallery figcaption { position: absolute; right: 12px; bottom: 12px; background: rgba(0, 0, 0, .6);
+  color: #fff; border-radius: 99px; padding: 2px 14px; font-size: .75rem;
+  font-family: "Rubik Mono One", "Arial Black", sans-serif; }
+.sub { font-family: "Rubik Mono One", "Arial Black", sans-serif; font-weight: 400; font-size: 1.1rem; color: var(--text); margin: 40px 0 0; }
+.sub::before { content: ""; display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: var(--c); margin-right: .6em; }
+.sub + .gallery { margin-top: 16px; }
+.note { color: var(--muted); font-size: .9rem; margin-top: 24px; }
+
+/* ОБО МНЕ: марка с фото + текст */
+.about { display: grid; gap: 40px; align-items: center; grid-template-columns: minmax(240px, 380px) 1fr; }
+.stamp { margin: 0; aspect-ratio: 320 / 360; background: url(img/stamp.svg) center / 100% 100% no-repeat;
+  padding: 11% 10% 10%; transform: rotate(-5deg); }
+.stamp img { display: block; width: 100%; height: 100%; object-fit: cover; border: 10px solid #fffaea; transform: rotate(1.5deg); }
+.about h2 { line-height: 1.15; margin-bottom: 16px; }
+.about h2 em { display: block; font-style: normal; color: var(--kicker); }
+.about p { margin: 0 0 16px; max-width: 62ch; }
+.about a, .contacts a { color: inherit; }
+.nw { white-space: nowrap; }
+
+/* ОПЫТ, ОБРАЗОВАНИЕ, СВЯЗЬ, СКИЛЛЫ, ИНТЕРЕСЫ */
+.info { display: grid; gap: 48px 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 64px; }
+@media (max-width: 700px) { .info { grid-template-columns: 1fr; } }
+.edu .yr { color: var(--hi); }
+.info h3, .timeline b, .edu b, .contacts dt { font-family: "Rubik Mono One", "Arial Black", sans-serif;
+  font-weight: 400; color: var(--accent); text-transform: uppercase; }
+.info h3 { font-size: 1.2rem; margin: 0 0 20px; }
+.info > div { display: flex; flex-direction: column; align-items: center; }   /* каждая колонка по центру */
+.info h3 { text-align: center; }
+.info > div > :not(h3) { width: 100%; max-width: 250px; }   /* у всех колонок одинаковая ширина, поэтому блок симметричен */
+.info .pills { align-items: center; }
+.info .info .contacts { text-align: center; }
+.info small { display: block; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.timeline li { display: grid; grid-template-columns: 72px 1fr; gap: 14px; font-size: .85rem; line-height: 1.3; }
+.timeline li > div { border-left: 2px solid var(--muted); padding: 0 0 22px 16px; position: relative; }
+.star, .timeline li > div::before, .hl li::before { content: ""; display: block; width: 14px; height: 14px; background: var(--yellow);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.timeline li > div::before { position: absolute; left: -1px; top: 3px; translate: -50% 0; }
+.edu { margin: 0 0 18px; }
+.edu b { font-size: .95rem; line-height: 1.3; }
+.contacts { margin: 0; }
+.contacts dt { margin-top: 16px; }
+.contacts dd { margin: 0; font-size: .85rem; }
+.pills { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pills li { border: 1.5px solid var(--c); color: var(--c); border-radius: 99px; padding: 4px 16px; font-weight: 600; font-size: .9rem; }
+@media (max-width: 700px) { .about { grid-template-columns: 1fr; } .stamp { max-width: 300px; } }
+
+/* КЕЙС «МУЗЫКАЛЬНОЕ ПРИЛОЖЕНИЕ» */
+.hl { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 24px 0 0; padding: 0; list-style: none; font-size: .9rem; }
+.hl li { display: flex; align-items: center; gap: 8px; }
+.ux { display: grid; gap: 20px; margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+.ux h3 { font-size: 1.05rem; margin: 0 0 8px; color: var(--c); }
+.ux article { border: 1.5px solid var(--c); border-radius: 16px; padding: 18px 20px; }
+.ux p { margin: 0; font-size: .92rem; }
+/* УВЕЛИЧЕНИЕ КАРТИНОК И КНОПКА «ВВЕРХ» */
+.zoom { all: unset; display: block; cursor: zoom-in; border-radius: 16px; }
+.zoom:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+#lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; }
+#lightbox::backdrop { background: rgba(0, 0, 0, .88); }
+#lightbox img { display: block; max-width: 96vw; max-height: 84vh; width: auto; height: auto; border-radius: 12px; margin: 0 auto; cursor: zoom-out; }
+#lightbox p { color: #fff; text-align: center; margin: 12px 0 0; }
+.lb-close { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; width: 44px; height: 44px;
+  border-radius: 50%; border: 0; background: #fffaea; color: var(--red); font-size: 1.4rem; cursor: pointer; }
+html:has(#lightbox[open]) { overflow: hidden; }
+.to-top--float { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); margin: 0; z-index: 20;
+  opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s, transform .25s, visibility .25s; }
+.to-top--float.is-visible { opacity: 1; visibility: visible; transform: none; }
+@media (prefers-reduced-motion: reduce) { .to-top--float { transition: none; } }
+
+.thanks { text-align: center; padding: 80px 20px 60px; }
+.thanks h2 { color: var(--blue); font-size: clamp(2rem, 8vw, 4rem); }
+.thanks__lead { max-width: 36ch; margin: 16px auto 28px; font-size: 1.15rem; }
+.thanks__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.thanks__links a { display: inline-block; padding: 12px 22px; border: 2px solid var(--c); border-radius: 99px;
+  color: var(--text); text-decoration: none; font-weight: 600; transition: background .15s, color .15s; }
+.thanks__links a:hover, .thanks__links a:focus-visible { background: var(--c); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee__track { animation: none; }
+  .tile { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <h1 aria-label="Портфолио"><span>П</span><span>О</span><span>Р</span><span>Т</span><span>Ф</span><span>О</span><span>Л</span><span>И</span><span>О</span></h1>
+  <p>графический дизайнер</p>
+</header>
+
+<!-- Лента: вторая группа — копия первой (aria-hidden, чтобы её не читали вслух) -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <div class="marquee__group">
+      <span>Добро пожаловать</span><span>Добро пожаловать</span><span>Добро пожаловать</span>
+      <span>Добро пожаловать</span><span>Добро пожаловать</span><span>Добро пожаловать</span>
+      <span>Добро пожаловать</span><span>Добро пожаловать</span>
+    </div>
+    <div class="marquee__group">
+      <span>Добро пожаловать</span><span>Добро пожаловать</span><span>Добро пожаловать</span>
+      <span>Добро пожаловать</span><span>Добро пожаловать</span><span>Добро пожаловать</span>
+      <span>Добро пожаловать</span><span>Добро пожаловать</span>
+    </div>
+  </div>
+</div>
+
+<section class="about wrap" id="about">
+  <figure class="stamp"><img src="img/me.jpg" width="700" height="786" alt="Фото автора портфолио"></figure>
+  <div>
+    <h2>Кратко <em>обо мне</em></h2>
+    <p><a href="mailto:quezzzy666@gmail.com">quezzzy666@gmail.com</a> &nbsp;|&nbsp; <a href="https://t.me/Quezzzly">@Quezzzly</a></p>
+    <p>Меня зовут Данила, я графический дизайнер из <span class="nw">Санкт-Петербурга</span>. Сейчас я учусь в Колледже технологий, моделирования и управления (при СПбГУПТД), работаю в разных направлениях: продуктовый дизайн, иллюстрация, брендинг и&nbsp;т.&nbsp;д.</p>
+    <p>За время обучения я успел поработать над разными проектами: переделка упаковки молочных коктейлей <b>«Вологоша»</b>, разрабатывал билеты для выставки в музее <b>«Эрарта»</b>, а также в команде из двух человек выиграл хакатон <b>GLAM AI</b>, где мы работали над интерфейсом продукта.</p>
+  </div>
+</section>
+
+<section class="info wrap" aria-label="Опыт, образование, контакты, навыки и интересы">
+  <div><h3>Опыт</h3><ol class="timeline">
+    <li><time>06.25–<br>10.25</time><div><b>Totti</b><small>Графический дизайнер</small></div></li>
+    <li><time>10.25–<br>сейчас</time><div><b>Pet-проекты</b><small>Создание проектов на продажу</small></div></li>
+    <li><time>07.26–<br>09.26</time><div><b>Knauf</b><small>Дизайнер упаковки</small></div></li>
+  </ol></div>
+  <div><h3>Образование</h3>
+    <p class="edu"><b>СПбГУПТД<br><span class="yr">2023–2027</span></b><small>Цифровой промышленный дизайн, промышленный дизайн</small></p>
+    <p class="edu"><b>Курс Google UX Design<br><span class="yr">2023–2027</span></b><small>Основы UX/UI дизайна, user flows, usability testing и создание макетов в Figma</small></p></div>
+  <div><h3>Связь</h3><dl class="contacts">
+    <dt>Телефон</dt><dd><a href="tel:+79110966600">+7 911 096 66 00</a></dd>
+    <dt>Почта</dt><dd><a href="mailto:quezzzy666@gmail.com">quezzzy666@gmail.com</a></dd>
+    <dt>Telegram</dt><dd><a href="https://t.me/Quezzzly">@Quezzzly</a></dd></dl></div>
+</section>
+
+<!-- Оглавление: id="contents" — цель для кнопок «Вверх» -->
+<section class="contents wrap" id="contents">
+  <h2>Оглавление</h2>
+  <nav class="tiles" aria-label="Оглавление">
+    <a class="tile" style="--c: var(--green)" href="#botanical"><small>01</small>Ботанический сад</a>
+    <a class="tile" style="--c: var(--blue)" href="#music"><small>02</small>Музыкальное приложение</a>
+    <a class="tile" style="--c: var(--yellow)" href="#vocal"><small>03</small>Школа вокала</a>
+    <a class="tile" style="--c: var(--pink)" href="#pack"><small>04</small>Пак-дизайн</a>
+    <a class="tile" style="--c: var(--red)" href="#print"><small>05</small>Полиграфия</a>
+    <a class="tile" style="--c: var(--violet)" href="#other"><small>06</small>Остальное</a>
+  </nav>
+</section>
+
+<!-- Кейсы: у каждого свой id, на него ссылается плитка. Копируй блок для новых кейсов -->
+<section class="case" id="botanical" style="--c: var(--green)">
+  <h2 class="case__title wrap">01. Ботанический сад</h2>
+  <div class="case__body"><div class="wrap">
+    <ul class="chips"><li>фирменный стиль</li><li>брендбук</li><li>леттеринг</li><li>печатная продукция</li></ul>
+    <p class="wide">Разработка визуальной системы для юбилея Ботанического сада СПбГУПТД. Проект объединяет историческое наследие сада, ботанические мотивы и современную графическую подачу.</p>
+    <p class="wide">Главная задача — создать узнаваемую айдентику, которая подчеркнёт двухсотлетнюю историю учреждения, сохранит связь с природой и будет работать на разных носителях: от плакатов до печатных материалов.</p>
+    <ul class="hl"><li>историческое наследие сада</li><li>ботанические мотивы</li><li>современная графическая подача</li></ul>
+    <div class="mock">
+      <div class="logo-card"><img src="img/botanical-logo.png" width="1075" height="915" alt="Логотип Ботанического сада: арка с видом на усадьбу, дерево и ветвь с листьями"></div>
+      <div class="gallery">
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Брендбук с логотипом сада на траве"><img src="img/botanical-brandbook.jpg" width="1044" height="753" loading="lazy" alt="Брендбук с логотипом сада на траве"></button><figcaption>Брендбук</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Уличный плакат к двухсотлетию сада на арочной стойке"><img src="img/botanical-poster.jpg" width="1400" height="1050" loading="lazy" alt="Уличный плакат к двухсотлетию сада на арочной стойке"></button><figcaption>Плакат</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Визитка с растительным узором на камне"><img src="img/botanical-card.jpg" width="1400" height="1050" loading="lazy" alt="Визитка с растительным узором на камне"></button><figcaption>Визитка</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Фирменный бланк документа"><img src="img/botanical-document.jpg" width="1400" height="1050" loading="lazy" alt="Фирменный бланк документа"></button><figcaption>Документ</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Тёмно-зелёная брошюра с цифрой 200"><img src="img/botanical-brochure-1.jpg" width="1054" height="798" loading="lazy" alt="Тёмно-зелёная брошюра с цифрой 200"></button><figcaption>Брошюра 01</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Светлая брошюра с картой сада"><img src="img/botanical-brochure-2.jpg" width="1153" height="765" loading="lazy" alt="Светлая брошюра с картой сада"></button><figcaption>Брошюра 02</figcaption></figure>
+    </div>
+    </div>
+    <p class="note">Некоторые внутренние элементы воплощены в жизнь с помощью ИИ.</p>
+  </div></div>
+</section>
+
+<section class="case" id="music" style="--c: var(--blue)">
+  <h2 class="case__title wrap">02. Музыкальное приложение</h2>
+  <div class="case__body"><div class="wrap">
+    <ul class="chips"><li>UI/UX</li><li>музыка</li><li>мобильный дизайн</li><li>интерфейс</li></ul>
+    <p><b>MbM</b> — концепция мобильного музыкального приложения.</p>
+    <p>MbM (Music by Mood) помогает находить музыку через настроение, визуальные рекомендации и знакомых артистов. Я исследовал, как визуальная подача настроения и артистов может упростить выбор музыки, и разработал концепцию интерфейса, в котором персонализация начинается с эмоционального состояния пользователя.</p>
+    <ul class="hl"><li>визуальная иерархия</li><li>система карточек</li><li>горизонтальные карусели</li></ul>
+    <div class="gallery">
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Главный экран приложения MbM на тёмном камне"><img src="img/music-main.jpg" width="1400" height="1050" loading="lazy" alt="Главный экран приложения MbM на тёмном камне"></button><figcaption>01 Главный экран</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Экран «Мой экран» с подборками на коряге"><img src="img/music-my.jpg" width="1400" height="1050" loading="lazy" alt="Экран «Мой экран» с подборками на коряге"></button><figcaption>02 Мой экран</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Экран плеера на тёмном фоне"><img src="img/music-player.jpg" width="1400" height="1050" loading="lazy" alt="Экран плеера на тёмном фоне"></button><figcaption>03 Плеер</figcaption></figure>
+    </div>
+    <div class="ux" style="margin-top: 40px"><article><h3>1. Сложность выбора музыки</h3><p>Пользователь не всегда знает, что именно хочет послушать. Я предложил начинать взаимодействие с настроения и знакомых артистов, чтобы сократить путь от открытия приложения до подходящей музыки.</p></article><article><h3>2. Перегруженность музыкальными рекомендациями</h3><p>Вместо длинного списка треков я выделил несколько крупных визуальных блоков: featured mood, artists и feelings. Это позволяет воспринимать рекомендации небольшими категориями, а не как бесконечную ленту.</p></article></div>
+  </div></div>
+</section>
+
+<section class="case" id="vocal" style="--c: var(--yellow)">
+  <h2 class="case__title wrap">03. Школа вокала</h2>
+  <div class="case__body"><div class="wrap">
+    <ul class="chips"><li>печатная продукция</li><li>брендбук</li><li>леттеринг</li><li>фирменный стиль</li></ul>
+    <p>Разработка визуальной айдентики музыкального лейбла и системы фирменных носителей: полиграфии, мерча, упаковки, паттернов и рекламных материалов. Яркая цветовая палитра, музыкальные иллюстрации и единый графический стиль создают узнаваемый и эмоциональный образ бренда.</p>
+    <ul class="hl"><li>яркая цветовая палитра</li><li>музыкальные иллюстрации</li><li>единый графический стиль</li></ul>
+    <h3 class="sub">Мокапы</h3>
+    <div class="gallery">
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Постер «Пой правильно!» школы вокала на стене"><img src="img/vocal-poster.jpg" width="1200" height="900" loading="lazy" alt="Постер «Пой правильно!» школы вокала на стене"></button><figcaption>01 Постер</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Разворот брошюры школы вокала"><img src="img/vocal-brochure.jpg" width="1200" height="900" loading="lazy" alt="Разворот брошюры школы вокала"></button><figcaption>02 Брошюра</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Две лавандовые футболки с принтом «Пой!»"><img src="img/vocal-tshirt.jpg" width="1200" height="643" loading="lazy" alt="Две лавандовые футболки с принтом «Пой!»"></button><figcaption>03 Футболка</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Визитки школы вокала «Вокал Рекордс» в руках"><img src="img/vocal-cards.jpg" width="1200" height="800" loading="lazy" alt="Визитки школы вокала «Вокал Рекордс» в руках" class="fit" style="--fitbg: #ffffff"></button><figcaption>04 Визитки</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Лист наклеек и открытка «Вокал Рекордс»"><img src="img/vocal-stickers.jpg" width="1200" height="800" loading="lazy" alt="Лист наклеек и открытка «Вокал Рекордс»" class="fit" style="--fitbg: #f0e9ee"></button><figcaption>05 Наклейки</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Лавандовые шопперы «Пой лучше» на моделях"><img src="img/vocal-tote-top.jpg" data-full="img/vocal-tote.jpg" width="678" height="449" loading="lazy" alt="Лавандовые шопперы «Пой лучше» на моделях"></button><figcaption>06 Шопер</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+
+<section class="case" id="pack" style="--c: var(--pink)">
+  <h2 class="case__title wrap">04. Пак-дизайн</h2>
+  <div class="case__body"><div class="wrap">
+    <ul class="chips"><li>печатная продукция</li><li>брендбук</li></ul>
+    <p>Разработка концепции упаковки и фирменного визуального стиля для сладкой выпечки. Проект включает дизайн картонной коробки, развёртку упаковки и оформление продукта. Яркая ягодная палитра, дружелюбная иллюстрация и декоративные элементы создают аппетитный, узнаваемый образ бренда.</p>
+    <ul class="hl"><li>яркая ягодная палитра</li><li>дружелюбная иллюстрация</li><li>декоративные элементы</li></ul>
+    <div class="gallery">
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Пакет клубничного коктейля «Вологоша» на белом фоне"><img src="img/pack-vologosha.jpg" width="1126" height="1200" loading="lazy" alt="Пакет клубничного коктейля «Вологоша» на белом фоне" class="fit" style="--fitbg: #fefefe"></button><figcaption>Вологоша, мокап</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Развёртка картонной упаковки"><img src="img/pack-dieline.jpg" width="1200" height="848" loading="lazy" alt="Развёртка картонной упаковки"></button><figcaption>Вологоша, развёртка</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Дизайн этикетки молока с синим котом"><img src="img/pack-milk-label.jpg" width="1200" height="800" loading="lazy" alt="Дизайн этикетки молока с синим котом" class="fit" style="--fitbg: #fefefe"></button><figcaption>Молоко, дизайн</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Бутылка молока с синей этикеткой «Молоко отборное»"><img src="img/pack-milk-bottle.jpg" width="926" height="860" loading="lazy" alt="Бутылка молока с синей этикеткой «Молоко отборное»" class="fit" style="--fitbg: #fefefe"></button><figcaption>Молоко, мокап</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Развёртка упаковки пирожка с клубникой"><img src="img/pack-pillow.jpg" width="1200" height="848" loading="lazy" alt="Развёртка упаковки пирожка с клубникой" class="fit" style="--fitbg: #ffffff"></button><figcaption>Пирожок, развёртка</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Три упаковки пирожков: с голубикой, с манго и с клубникой"><img src="img/pack-pillows.jpg" width="1200" height="800" loading="lazy" alt="Три упаковки пирожков: с голубикой, с манго и с клубникой" class="fit" style="--fitbg: #fdfdfd"></button><figcaption>Пирожки, мокап</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+
+<section class="case" id="print" style="--c: var(--red)">
+  <h2 class="case__title wrap">05. Полиграфия</h2>
+  <div class="case__body"><div class="wrap">
+    <ul class="chips"><li>печатная продукция</li><li>подготовка к печати</li></ul>
+    <p>Разработал дизайн выпуска журнала Vogue Translate, проработав визуальную концепцию, типографику, композицию и журнальную вёрстку. Также подготовил макет книжного издания к печати, уделив внимание сетке, иерархии информации и техническим требованиям полиграфии.</p>
+    <p>В результате получился редакционный проект, сочетающий функциональность печатного издания и продуманную визуальную коммуникацию.</p>
+    <ul class="hl"><li>визуальная концепция</li><li>типографика и композиция</li><li>журнальная вёрстка</li></ul>
+    <div class="gallery">
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Разворот журнала"><img src="img/typo-magazine-1.jpg" width="1176" height="840" loading="lazy" alt="Разворот журнала"></button><figcaption>01 Журнал</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Обложка и разворот книги"><img src="img/typo-book.jpg" width="1128" height="872" loading="lazy" alt="Обложка и разворот книги"></button><figcaption>02 Книга</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Обложка журнала Vogue"><img src="img/typo-magazine-4.jpg" width="1176" height="840" loading="lazy" alt="Обложка журнала Vogue"></button><figcaption>03 Журнал</figcaption></figure>
+    </div>
+    <h3 class="sub">Эрарта</h3>
+    <div class="gallery">
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Брошюра музея Эрарта с ценами и контактами"><img src="img/erarta-brochure.jpg" width="1000" height="750" loading="lazy" alt="Брошюра музея Эрарта с ценами и контактами"></button><figcaption>03 Брошюра</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Билет в музей Эрарта, розовый"><img src="img/erarta-ticket-1.jpg" width="1000" height="750" loading="lazy" alt="Билет в музей Эрарта, розовый"></button><figcaption>01 Билет</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Билет в музей Эрарта, бирюзовый с логотипом Erarta 15"><img src="img/erarta-ticket-2.jpg" width="1000" height="750" loading="lazy" alt="Билет в музей Эрарта, бирюзовый с логотипом Erarta 15"></button><figcaption>02 Билет</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+
+<section class="case" id="other" style="--c: var(--violet)">
+  <h2 class="case__title wrap">06. Остальное</h2>
+  <div class="case__body"><div class="wrap">
+    <h3 class="sub">Плакаты</h3>
+    <div class="gallery">
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Плакат Portret с синей и красной графикой"><img src="img/other-poster-1.jpg" width="849" height="1200" loading="lazy" alt="Плакат Portret с синей и красной графикой" class="fit" style="--fitbg: #2b261c"></button><figcaption>01 Плакат</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Плакат «Рапунцель» с вьющимся узором"><img src="img/other-poster-2.jpg" width="897" height="1200" loading="lazy" alt="Плакат «Рапунцель» с вьющимся узором" class="fit" style="--fitbg: #2b261c"></button><figcaption>02 Плакат</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Плакат «Символизм. Чебу-пицца» с солнечными лучами"><img src="img/other-poster-4.jpg" width="848" height="1200" loading="lazy" alt="Плакат «Символизм. Чебу-пицца» с солнечными лучами" class="fit" style="--fitbg: #2b261c"></button><figcaption>03 Плакат</figcaption></figure>
+    </div>
+    <h3 class="sub">Рисуночки</h3>
+    <div class="gallery">
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Рисунок: девушка с тёмными волосами на красном фоне"><img class="fit" style="--fitbg: #851118" src="img/other-drawing-2.jpg" width="1200" height="1124" loading="lazy" alt="Рисунок: девушка с тёмными волосами на красном фоне"></button><figcaption>01 Рисунок</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Рисунок: девушка с длинными волосами и красными бантиками"><img src="img/other-drawing-3.jpg" width="900" height="1200" loading="lazy" alt="Рисунок: девушка с длинными волосами и красными бантиками" class="fit" style="--fitbg: #b8afb4"></button><figcaption>02 Рисунок</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Открыть крупно: Рисунок: девушка на диване под гирляндой Happy Birthday"><img src="img/other-drawing-4.jpg" width="1200" height="900" loading="lazy" alt="Рисунок: девушка на диване под гирляндой Happy Birthday"></button><figcaption>03 Рисунок</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+
+<footer class="thanks">
+  <h2>Спасибо за просмотр</h2>
+  <p class="thanks__lead">Буду рад поработать вместе. Напишите мне, и обсудим вашу задачу.</p>
+  <ul class="thanks__links">
+    <li><a style="--c: var(--blue)" href="mailto:quezzzy666@gmail.com" aria-label="Написать на почту quezzzy666@gmail.com">quezzzy666@gmail.com</a></li>
+    <li><a style="--c: var(--yellow)" href="https://t.me/Quezzzly" aria-label="Написать в Telegram @Quezzzly">@Quezzzly</a></li>
+    <li><a style="--c: var(--green)" href="tel:+79110966600" aria-label="Позвонить +7 911 096 66 00">+7 911 096 66 00</a></li>
+  </ul>
+</footer>
+
+<a class="to-top to-top--float" href="#top" aria-label="Вверх, в начало страницы">Вверх ↑</a>
+<noscript><style>.to-top--float { opacity: 1; visibility: visible; transform: none; }</style></noscript>
+
+<dialog id="lightbox" aria-label="Просмотр картинки">
+  <button type="button" class="lb-close" aria-label="Закрыть">✕</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script>
+/* Кнопка «Вверх» появляется, когда оглавление осталось выше экрана */
+const toTop = document.querySelector('.to-top--float');
+new IntersectionObserver(([e]) => {
+  toTop.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.bottom < 0);
+}).observe(document.getElementById('contents'));
+
+/* Картинка открывается крупно; закрыть можно крестиком, клавишей Esc или кликом в любое место */
+const lb = document.getElementById('lightbox');
+const lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
+document.addEventListener('click', e => {
+  const z = e.target.closest('.zoom');
+  if (!z) return;
+  const img = z.querySelector('img');
+  lbImg.src = img.dataset.full || img.currentSrc || img.src;
+  lbImg.alt = img.alt;
+  lbCap.textContent = z.parentElement.querySelector('figcaption').textContent;
+  lb.showModal();
+});
+lb.addEventListener('click', () => lb.close());
+</script>
+</body>
+</html>
